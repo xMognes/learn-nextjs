@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db } from "@/src/prisma/db";
 import Image from "next/image";
-import { remove } from "@/app/dashboard/_lib/Blog/actions";
+import { remove } from "@/app/dashboard/_lib/website/blog/actions";
 import Form from "next/form";
 
 export default async function Blog() {

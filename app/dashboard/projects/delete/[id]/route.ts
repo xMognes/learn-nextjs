@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { deleteProject } from "@/app/dashboard/_lib/Project/services";
+import { deleteProject } from "@/app/dashboard/_lib/website/project/services";
 
 export async function DELETE(
   request: Request,

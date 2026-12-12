@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ProjectForm from "../../_ui/forms/project-form";
-import { create } from "../../_lib/Project/actions";
+import { create } from "../../_lib/website/project/actions";
 
 export default function CreateProject() {
   return (

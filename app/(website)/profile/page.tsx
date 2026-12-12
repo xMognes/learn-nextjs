@@ -1,4 +1,4 @@
-import { getSession } from "../_actions/auth";
+import { getSession } from "../../lib/session/session";
 
 export default async function Profile() {
   const session = await getSession();

@@ -1,5 +1,5 @@
 import { db } from "@/src/prisma/db";
-import ContactForm from "../_ui/contact-form";
+import ContactForm from "../_ui/forms/contact-form";
 
 export default async function Contact() {
   const pageData = await db.orm.public.Page.where({

@@ -1,9 +1,11 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 
-@source "../(website)";
+:root {
+  color-scheme: light dark;
+}
 
-body {
-  background-color: var(--color-gray-900);
+@theme {
+  --color-background: light-dark(#ededed, #171717);
 }
 
 @utility content {
@@ -20,4 +22,8 @@ body {
 
 @utility form-button {
   @apply py-2 px-4 bg-gray-200 text-gray-900 border-2 cursor-pointer hover:bg-gray-950 hover:text-gray-200 hover:border-gray-200;
+}
+
+body {
+  background-color: var(--color-background);
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { ProjectData } from "../../_lib/Project/definitions";
-import { FormState } from "../../_lib/Project/definitions";
+import { ProjectData } from "../../_lib/website/project/definitions";
+import { FormState } from "../../_lib/website/project/definitions";
 
 export default function ProjectForm({
   formAction,

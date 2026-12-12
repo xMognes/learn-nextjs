@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { db } from "@/src/prisma/db";
 import ProjectForm from "@/app/dashboard/_ui/forms/project-form";
-import { ProjectData } from "@/app/dashboard/_lib/Project/definitions";
-import { update } from "@/app/dashboard/_lib/Project/actions";
+import { ProjectData } from "@/app/dashboard/_lib/website/project/definitions";
+import { update } from "@/app/dashboard/_lib/website/project/actions";
 
 export default async function ProjectUpdate({
   params,

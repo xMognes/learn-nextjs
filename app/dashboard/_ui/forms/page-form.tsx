@@ -1,28 +1,28 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
-import { update } from "../../_lib/Page/actions";
-import { hrefType, PageData } from "../../_lib/Page/definitions";
+import { useActionState } from "react";
+
+import { PageData } from "../../_lib/website/contents/definitions";
+import { upsertContentAction } from "../../_lib/website/contents/actions";
+import { imageMimeTypes } from "../../_lib/file-system/definitions";
+
+import type { PageType } from "../../_lib/website/contents/schema";
 
 export default function PageForm({
   page,
   alias,
-  onSaved,
 }: {
   page: PageData | null;
-  alias: hrefType;
-  onSaved?: (page: hrefType) => void;
+  alias: PageType;
 }) {
-  const [state, formAction, isPending] = useActionState(update, undefined);
-
-  useEffect(() => {
-    if (state?.success) {
-      onSaved?.(alias);
-    }
-  }, [state, alias, onSaved]);
+  const [state, formAction, isPending] = useActionState(
+    upsertContentAction,
+    undefined,
+  );
 
   return (
     <form action={formAction}>
+      {state?.errors?.message && <p>{state.errors.message}</p>}
       <div className="flex flex-col mb-2">
         <label htmlFor="title">Title</label>
         <input
@@ -33,7 +33,7 @@ export default function PageForm({
           name="title"
         />
 
-        {state?.errors?.nested?.title && <p>{state.errors.nested.title}</p>}
+        {state?.errors?.nested?.title && <p>{state.errors.nested.title[0]}</p>}
       </div>
       <div className="flex flex-col mb-2">
         <label htmlFor="text">Text</label>
@@ -43,7 +43,7 @@ export default function PageForm({
           defaultValue={page?.text}
           id="text"
         ></textarea>
-        {state?.errors?.nested?.text && <p>{state.errors.nested.text}</p>}
+        {state?.errors?.nested?.text && <p>{state.errors.nested.text[0]}</p>}
       </div>
       <div className="flex flex-col">
         <label htmlFor="image">Image</label>
@@ -52,9 +52,9 @@ export default function PageForm({
           type="file"
           name="image"
           id="image"
-          accept="image/jpeg,image/png,image/webp"
+          accept={imageMimeTypes.join(",")}
         />
-        {state?.errors?.nested?.image && <p>{state.errors.nested.image}</p>}
+        {state?.errors?.nested?.image && <p>{state.errors.nested.image[0]}</p>}
       </div>
       <input type="hidden" name="page" value={alias} />
       <button

@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { BlogData } from "../../_lib/Blog/definitions";
-import { FormState } from "../../_lib/Blog/definitions";
+import { BlogData } from "../../_lib/website/blog/definitions";
+import { FormState } from "../../_lib/website/blog/definitions";
 
 export default function BlogForm({
   formAction,

@@ -1,6 +1,4 @@
-@import "tailwindcss" source(none);
-
-@source "../dashboard";
+@import "tailwindcss";
 
 body {
   color: var(--color-gray-800);

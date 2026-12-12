@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "./app/(website)/_actions/auth";
+import { getSession } from "./app/lib/session/session";
 
 // 1. Specify protected and public routes
 const protectedRoutes = ["/dashboard", "/profile"];

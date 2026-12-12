@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import BlogForm from "../../_ui/forms/blog-form";
-import { create } from "../../_lib/Blog/actions";
+import { create } from "../../_lib/website/blog/actions";
 
 export default function CreateBlog() {
   return (

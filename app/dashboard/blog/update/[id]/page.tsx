@@ -1,8 +1,8 @@
 import Link from "next/link";
 import BlogForm from "@/app/dashboard/_ui/forms/blog-form";
 import { db } from "@/src/prisma/db";
-import { update } from "@/app/dashboard/_lib/Blog/actions";
-import { BlogData } from "@/app/dashboard/_lib/Blog/definitions";
+import { update } from "@/app/dashboard/_lib/website/blog/actions";
+import { BlogData } from "@/app/dashboard/_lib/website/blog/definitions";
 
 export default async function UpdateBlog({
   params,

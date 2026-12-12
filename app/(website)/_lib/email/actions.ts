@@ -32,7 +32,6 @@ export async function sendEmail(
   });
 
   if (emailError) {
-    console.error("Error sending email:", emailError);
     throw new Error("Failed to send email");
   }
 
