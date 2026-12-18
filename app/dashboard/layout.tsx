@@ -1,5 +1,5 @@
 import React from "react";
-import Sidebar from "./_components/sidebar";
+import Sidebar from "@/components/dashboard/sidebar";
 import "./dashboard.css";
 
 export default function DashboardLayout({

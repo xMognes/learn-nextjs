@@ -1,10 +1,9 @@
 import Image from "next/image";
-import { db } from "@/src/prisma/db";
+import { targetDir } from "@/features/pages/definitions";
+import { getPageByPage } from "@/lib/queries/page";
 
 export default async function About() {
-  const pageData = await db.orm.public.Page.where({
-    page: "about",
-  }).first();
+  const pageData = await getPageByPage("about");
 
   return (
     <div className="content flex items-center">
@@ -14,7 +13,7 @@ export default async function About() {
       </div>
       {pageData?.image && (
         <Image
-          src={"/uploads/" + pageData.image}
+          src={`${targetDir("about")}/${pageData.image}`}
           width={256}
           height={340}
           alt="About"

@@ -1,8 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
-import PageHeader from "./_components/PageHeader";
-import PageFooter from "./_components/PageFooter";
+import PageHeader from "@/components/website/PageHeader";
+import PageFooter from "@/components/website/PageFooter";
 import "./site.css";
 
 const nunito = Nunito({

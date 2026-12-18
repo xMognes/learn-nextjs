@@ -1,14 +1,16 @@
-import Box from "../_components/Box";
-import Image from "next/image";
-import { db } from "@/src/prisma/db";
+import { Route } from "next";
+import { routes } from "@/lib/routes";
+import { targetDir } from "@/features/blog/definitions";
+import { getBlogAll } from "@/lib/queries/blog";
+import { getPageByPage } from "@/lib/queries/page";
+
+import Box from "@/components/layout/Box";
 import Link from "next/link";
+import Image from "next/image";
 
 export default async function Blog() {
-  const pageData = await db.orm.public.Page.where({
-    page: "blog",
-  }).first();
-
-  const blogPosts = await db.orm.public.Blog.all();
+  const blogPosts = await getBlogAll();
+  const pageData = await getPageByPage("blog");
 
   return (
     <div className="content">
@@ -17,9 +19,9 @@ export default async function Blog() {
       <div className="mt-4">
         {blogPosts.map((post) => (
           <Box key={post.id}>
-            <Link href={`/blog/${post.id}`}>
+            <Link href={routes.blog.detail(String(post.id)) as Route}>
               <Image
-                src={`/uploads/blog/${post.image}`}
+                src={`${targetDir}/${post.image}`}
                 width={200}
                 height={200}
                 alt={post.title}

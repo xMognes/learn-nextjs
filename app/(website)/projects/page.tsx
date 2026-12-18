@@ -1,13 +1,13 @@
-import Box from "../_components/Box";
+import { targetDir } from "@/features/project/definitions";
+import { getPageByPage } from "@/lib/queries/page";
+import { getProjectAll } from "@/lib/queries/projects";
+
+import Box from "@/components/layout/Box";
 import Image from "next/image";
-import { db } from "@/src/prisma/db";
 
 export default async function Projects() {
-  const pageData = await db.orm.public.Page.where({
-    page: "projects",
-  }).first();
-
-  const projects = await db.orm.public.Project.all();
+  const projects = await getProjectAll();
+  const pageData = await getPageByPage("projects");
 
   return (
     <div className="content">
@@ -17,7 +17,7 @@ export default async function Projects() {
         {projects.map((project) => (
           <Box key={project.id}>
             <Image
-              src={`/uploads/projects/${project.image}`}
+              src={`${targetDir}/${project.image}`}
               width={200}
               height={200}
               alt={project.title}

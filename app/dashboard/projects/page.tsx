@@ -1,17 +1,21 @@
+import { Route } from "next";
+import { routes } from "@/lib/routes";
+import { targetDir } from "@/features/project/definitions";
+import { deleteProjectAction } from "@/features/project/actions";
+import { getProjectAll } from "@/lib/queries/projects";
+
 import Link from "next/link";
-import { db } from "@/src/prisma/db";
 import Image from "next/image";
-import { remove } from "@/app/dashboard/_lib/website/project/actions";
 import Form from "next/form";
 
 export default async function Projects() {
-  const projects = await db.orm.public.Project.all();
+  const projects = await getProjectAll();
 
   return (
     <div>
       <div className="content flex items-center">
         <h1>Projects</h1>
-        <Link href="/dashboard/projects/create">Create Project</Link>
+        <Link href={routes.dashboard.project.create}>Create Project</Link>
       </div>
       <div>
         <table>
@@ -30,7 +34,7 @@ export default async function Projects() {
                 <td>{project.text}</td>
                 <td>
                   <Image
-                    src={`/uploads/projects/${project.image}`}
+                    src={`${targetDir}/${project.image}`}
                     alt={project.title}
                     width={75}
                     height={75}
@@ -38,13 +42,16 @@ export default async function Projects() {
                   />
                 </td>
                 <td>
-                  <Link href={`/dashboard/projects/update/${project.id}`}>
+                  <Link
+                    href={
+                      routes.dashboard.project.update(
+                        String(project.id),
+                      ) as Route
+                    }
+                  >
                     Edit
                   </Link>
-                  <Link href={`/dashboard/projects/delete/${project.id}`}>
-                    Delete
-                  </Link>
-                  <Form action={remove.bind(null, project.id)}>
+                  <Form action={deleteProjectAction.bind(null, project.id)}>
                     <button type="submit">Delete</button>
                   </Form>
                 </td>

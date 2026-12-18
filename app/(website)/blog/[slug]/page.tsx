@@ -1,4 +1,6 @@
-import { db } from "@/src/prisma/db";
+import { targetDir } from "@/features/blog/definitions";
+import { getBlogById } from "@/lib/queries/blog";
+
 import Image from "next/image";
 
 export default async function BlogDetail({
@@ -7,12 +9,12 @@ export default async function BlogDetail({
   params: { slug: number };
 }) {
   const { slug } = await params;
-  const postData = await db.orm.public.Blog.where({ id: slug }).first();
+  const postData = await getBlogById(slug);
 
   return (
     <div className="content">
       <Image
-        src={`/uploads/blog/${postData?.image}`}
+        src={`${targetDir}/${postData?.image}`}
         width={200}
         height={200}
         alt={postData!.title}

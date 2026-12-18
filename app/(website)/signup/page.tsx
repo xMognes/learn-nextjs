@@ -1,5 +1,10 @@
-import SignupForm from "../_ui/forms/signup-form";
+import SignupForm from "./_components/form";
 
 export default function Signup() {
-  return <SignupForm />;
+  return (
+    <div className="content">
+      <h1 className="page-title">Kayıt Ol</h1>
+      <SignupForm />
+    </div>
+  );
 }

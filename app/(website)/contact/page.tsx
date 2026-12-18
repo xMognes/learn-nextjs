@@ -1,10 +1,8 @@
-import { db } from "@/src/prisma/db";
-import ContactForm from "../_ui/forms/contact-form";
+import { getPageByPage } from "@/lib/queries/page";
+import ContactForm from "./_components/form";
 
 export default async function Contact() {
-  const pageData = await db.orm.public.Page.where({
-    page: "contact",
-  }).first();
+  const pageData = await getPageByPage("contact");
 
   return (
     <div className="content">

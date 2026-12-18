@@ -1,15 +1,17 @@
+import { routes } from "@/lib/routes";
+import { createProjectAction } from "@/features/project/actions";
+
 import Link from "next/link";
-import ProjectForm from "../../_ui/forms/project-form";
-import { create } from "../../_lib/website/project/actions";
+import ProjectForm from "../_components/form";
 
 export default function CreateProject() {
   return (
-    <div>
+    <>
       <div>
         <h1>Create Project</h1>
-        <Link href="/dashboard/projects">Back to Projects</Link>
+        <Link href={routes.dashboard.project.list}>Back to Projects</Link>
       </div>
-      <ProjectForm formAction={create} />
-    </div>
+      <ProjectForm formAction={createProjectAction} />
+    </>
   );
 }
