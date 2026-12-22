@@ -4,7 +4,7 @@ export const routes = {
   home: "/",
   blog: {
     list: "/blog",
-    detail: (id: string) => `/blog/${id}`,
+    detail: (slug: string) => `/blog/${slug}`,
   },
   about: "/about",
   contact: "/contact",

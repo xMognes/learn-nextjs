@@ -1,15 +1,15 @@
 import { targetDir } from "@/features/blog/definitions";
-import { getBlogById } from "@/lib/queries/blog";
+import { getBlogBySlug } from "@/lib/queries/blog";
 
 import Image from "next/image";
 
 export default async function BlogDetail({
   params,
 }: {
-  params: { slug: number };
+  params: { slug: string };
 }) {
   const { slug } = await params;
-  const postData = await getBlogById(slug);
+  const postData = await getBlogBySlug(slug);
 
   return (
     <div className="content">

@@ -19,7 +19,7 @@ export default async function Blog() {
       <div className="mt-4">
         {blogPosts.map((post) => (
           <Box key={post.id}>
-            <Link href={routes.blog.detail(String(post.id)) as Route}>
+            <Link href={routes.blog.detail(post.slug) as Route}>
               <Image
                 src={`${targetDir}/${post.image}`}
                 width={200}
