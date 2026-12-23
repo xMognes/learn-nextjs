@@ -27,3 +27,16 @@ export const routes = {
     },
   },
 } as const;
+
+export const publicNavigation = [
+  { href: routes.home, translationKey: "home" },
+  { href: routes.about, translationKey: "about" },
+  { href: routes.projects, translationKey: "projects" },
+  { href: routes.blog.list, translationKey: "blog" },
+  { href: routes.contact, translationKey: "contact" },
+] as const;
+
+export const authNavigation = [
+  { href: routes.login, translationKey: "login" },
+  { href: routes.signup, translationKey: "signup" },
+] as const;

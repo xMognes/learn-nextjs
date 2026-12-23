@@ -1,0 +1,15 @@
+{
+    "Common": {
+        "copyright": "Tüm hakları saklıdır"
+    },
+    "Navigation": {
+        "home": "Anasayfa",
+        "about": "Hakkımda",
+        "projects": "Projelerim",
+        "blog": "Blog",
+        "contact": "İletişim",
+        "login": "Giriş Yap",
+        "logout": "Çıkış Yap",
+        "signup": "Kayıt Ol"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "Common": {
+        "copyright": "All rights reserved"
+    },
+    "Navigation": {
+        "home": "Home",
+        "about": "About",
+        "projects": "Projects",
+        "blog": "Blog",
+        "contact": "Contact",
+        "login": "Login",
+        "logout": "Logout",
+        "signup": "Sign Up"
+    }
+}
